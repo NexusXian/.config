@@ -1,12 +1,22 @@
 import { Rpc } from "@opencode/plugin/rpc"
-import { z } from "zod"
 
 export const TrackerBinding = Rpc.define({
   id: "tracker-auto",
   methods: {
     bind: {
-      input: z.object({ sessionID: z.string().startsWith("ses"), pane: z.string().regex(/^%\d+$/) }),
-      output: z.object({}),
+      input: {
+        type: "object",
+        properties: {
+          sessionID: { type: "string" },
+          pane: { type: "string" },
+        },
+        required: ["sessionID", "pane"],
+        additionalProperties: false,
+      },
+      output: { type: "object", additionalProperties: false },
+      errors: {
+        invalid_binding: { type: "object", additionalProperties: false },
+      },
     },
   },
   events: {},

@@ -238,7 +238,11 @@ const setup: Plugin.Plugin["setup"] = async (ctx) => {
   }
 
   await ctx.rpc.register(TrackerBinding, {
-    bind: async ({ sessionID, pane }) => {
+    bind: async (input, context) => {
+      const { sessionID, pane } = input as { sessionID: string; pane: string }
+      if (!sessionID.startsWith("ses") || !/^%\d+$/.test(pane)) {
+        return context.error("invalid_binding", "Expected an OpenCode session ID and a tmux pane ID.", {})
+      }
       bindings.set(sessionID, pane)
       const target = await currentTarget(sessionID)
       if (!target) throw new Error(`Cannot resolve tmux pane ${pane}`)

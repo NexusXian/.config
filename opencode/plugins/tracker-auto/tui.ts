@@ -21,7 +21,10 @@ export default Plugin.define({
         if (bindings.has(key)) continue
         const request = tracker.bind({ sessionID: root, pane }, { location }).then(() => {}).catch((error) => {
           bindings.delete(key)
-          ctx.ui.toast.show({ title: "Tracker pane binding failed", message: String(error), variant: "error" })
+          const message = error && typeof error === "object" && typeof error.message === "string"
+            ? error.message
+            : typeof error === "string" ? error : "Unknown RPC error"
+          ctx.ui.toast.show({ title: "Tracker pane binding failed", message, variant: "error" })
         })
         bindings.set(key, request)
       }

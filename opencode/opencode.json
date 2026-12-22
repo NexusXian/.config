@@ -1,5 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "/home/nexus/opencode-workbuddy-connect",
+      "options": {}
+    }
+  ],
   "agents": {
     "build": {
       "mode": "primary",
@@ -97,15 +103,31 @@
     "servers": {
       "tracker": {
         "type": "local",
-        "command": ["/Users/nexus/.local/bin/tracker-mcp"],
+        "command": ["/home/nexus/.local/bin/tracker-mcp"],
         "disabled": false
       },
       "pinchtab": {
         "type": "local",
         "command": [
           "node",
-          "/Users/nexus/.config/opencode/tools/pinchtab-mcp.mjs"
+          "/home/nexus/.config/opencode/tools/pinchtab-mcp.mjs"
         ],
+        "environment": {
+          "PINCHTAB_BIN": "/home/nexus/.local/bin/pinchtab"
+        },
+        "disabled": false
+      },
+      "feishu-docs": {
+        "type": "local",
+        "command": [
+          "sh",
+          "-c",
+          "exec npx -y @larksuiteoapi/lark-mcp mcp --port 3001 -a \"$FEISHU_APP_ID\" -s \"$FEISHU_APP_SECRET\" --oauth --token-mode user_access_token -t preset.doc.default"
+        ],
+        "environment": {
+          "FEISHU_APP_ID": "cli_ab91defc09799d08",
+          "FEISHU_APP_SECRET": "{file:~/.config/opencode/feishu-secret}"
+        },
         "disabled": false
       }
     }
